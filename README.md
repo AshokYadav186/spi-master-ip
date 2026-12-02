@@ -15,3 +15,19 @@ rdata[7:0] <------|  |            |<-------------------|           |  |<------ m
                   |  +------------+   rx_data, busy,   +-----------+  |
                   |                   done                            |
                   +---------------------------------------------------+
+
+Offset,Register,Access,Description
+0x0,CTRL,R/W,[0]: Start transfer (self-clearing) | [1]: DFT internal loopback enable
+0x4,DIV,R/W,8-bit SCLK baud-rate clock divider
+0x8,TXDATA,R/W,8-bit transmit data byte
+0xC,RXDATA,RO,8-bit received data byte
+0xD,STATUS,RO,[0]: Core busy flag | [1]: Sticky done flag (cleared on read)
+
+Key Design Features
+4-State Control FSM: IDLE -> START -> SHIFT -> DONE state machine managing cs_n framing and MSB-first serial shifting.
+CDC Protection: 2-stage flip-flop synchronizer (miso_sync1, miso_sync2) on MISO to prevent metastability across clock domains.
+Low-Power Design: Clock-gating enable (baud_clk_en = (state == SHIFT)) holds the baud counter static during idle states to eliminate dynamic switching power ($P_{dyn} = \alpha C V^2 f$).
+Design-for-Test (DFT): Internal MOSI-to-MISO loopback mux (CTRL[1]) enabling silicon self-test without external slave hardware.
+How to Run Simulation
+python3 check_sim.py
+gtkwave spi_sim.vcd
