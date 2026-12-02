@@ -55,5 +55,11 @@ python3 check_sim.py
 gtkwave spi_sim.vcd
 ```
 
+## Simulation Waveform
+
+The following waveform shows the SPI Master simulation results, including clock generation, chip-select control, serial data transmission, and reception.
+
+![SPI Master Simulation Waveform](waveform.png)
+
 python3 check_sim.py
 gtkwave spi_sim.vcd
